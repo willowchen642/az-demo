@@ -134,25 +134,29 @@
     <div class="kpis" id="kpiRow"></div>
     <section class="panel" style="margin-bottom:14px">
       <div class="sec-head">
-        <h2>🎯 2027 年度与月度目标进度</h2>
-        <span class="sub">按《2027 年度目标》实际数字测算</span>
+        <h2>🏪 各门店与线上经营概览 &amp; 年度目标进度</h2>
+        <span class="sub">营业额 · 毛利 · 利润占比 · 年度目标</span>
       </div>
-      <div class="three-col" id="goalCards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+      <div class="three-col" id="goalCards" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
     </section>
-    <div class="three-col" id="storeCards" style="margin-bottom:14px"></div>
     <div class="two-col">
       <section class="panel">
-        <div class="sec-head"><h2>营业额与毛利趋势</h2></div>
+        <div class="sec-head"><h2>⏱️ 实时分小时营业额（10:00–21:00）</h2><span class="sub">点击柱子看每小时单量</span></div>
+        <div class="chart-bars" id="hourlyBars"></div>
+        <div class="chart-tip" id="hourlyTip">点击或悬停柱子查看每小时出杯与营收</div>
+      </section>
+      <section class="panel">
+        <div class="sec-head"><h2>📈 近 7 天营业额与毛利</h2></div>
         <div class="chart-bars" id="chartBars"></div>
         <div class="chart-tip" id="chartTip">点击或悬停柱子查看每天营业额与毛利</div>
       </section>
-      <section class="panel">
-        <div class="sec-head"><h2>所选日期内下单记录</h2><input id="orderSearch" class="search" type="search" placeholder="搜客户、商品或门店…" /></div>
-        <div class="table-wrap">
-          <table><thead><tr><th>日期</th><th>门店</th><th>客户</th><th>买了什么</th><th class="num">实付</th></tr></thead><tbody id="orderBody"></tbody></table>
-        </div>
-      </section>
     </div>
+    <section class="panel">
+      <div class="sec-head"><h2>所选日期内下单记录</h2><input id="orderSearch" class="search" type="search" placeholder="搜客户、商品或门店…" /></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>日期</th><th>门店</th><th>客户</th><th>买了什么</th><th class="num">实付</th></tr></thead><tbody id="orderBody"></tbody></table>
+      </div>
+    </section>
   </div>
 
   <!-- 2. 商品 -->
@@ -451,27 +455,42 @@ function render(){
   `;
 
   const visGoals = curStore==='all' ? GOALS : GOALS.filter(g=>g.store===curStore);
-  $('goalCards').innerHTML = visGoals.map(g=>`
+  $('goalCards').innerHTML = visGoals.map(g=>{
+    const st=STORES[g.store];
+    return `
     <div style="background:#f7f8fa;border:1px solid var(--line);border-top:3px solid ${g.color};border-radius:12px;padding:12px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <b style="font-size:14px">${g.title}</b>
-        <span class="tag" style="background:${g.color}18;color:${g.color}">${g.pct}%</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+        <b style="font-size:14.5px">${g.title}</b>
+        <div style="display:flex;gap:4px">
+          <span class="tag" style="background:${g.color};color:#fff">利润占 ${st.profitShare}%</span>
+          <span class="tag" style="background:${g.color}18;color:${g.color}">目标 ${g.pct}%</span>
+        </div>
       </div>
-      <div class="sub" style="font-size:11.5px">${g.sub}</div>
-      <div style="font-size:13px;margin:6px 0 2px"><b>${g.actual}</b> <span class="sub">/ ${g.target}</span></div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0 2px">${fmt(st.rev*ratio)} <span class="sub" style="font-weight:500">（毛利 ${fmt(st.gp*ratio)}）</span></div>
       <div class="bar-track"><div class="bar-fill" style="width:${g.pct}%;background:${g.color}"></div></div>
-    </div>
-  `).join('');
+      <div class="sub" style="font-size:11.5px">企微新增 <b>+${Math.max(1,Math.round(st.wecomNew*ratio))}人</b> · ${g.sub}（${g.target}）</div>
+    </div>`;
+  }).join('');
 
-  $('storeCards').hidden = curStore!=='all';
-  $('storeCards').innerHTML = curStore!=='all' ? '' : Object.entries(STORES).map(([k,v])=>`
-    <div class="panel" style="margin:0;border-top:3px solid ${v.color}">
-      <div class="sec-head" style="margin-bottom:6px"><b>${k}</b><span class="tag" style="background:${v.color};color:#fff">利润占比 ${v.profitShare}%</span></div>
-      <div style="font-size:19px;font-weight:800">${fmt(v.rev*ratio)} <span class="sub">（毛利 ${fmt(v.gp*ratio)}）</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${v.profitShare}%;background:${v.color}"></div></div>
-      <div class="sub">企微新增 <b>+${v.wecomNew}人</b> · ${v.note}</div>
-    </div>
-  `).join('');
+  const hourlyProfiles={
+    all:[420,980,2150,2480,2290,3420,3860,2940,1680,1420,1180,640],
+    '上邦店':[260,640,1520,1780,1340,1860,2040,1490,820,690,540,280],
+    '义龙店':[110,240,460,510,720,1210,1420,1080,580,460,360,190],
+    '自在空间':[30,60,110,120,160,260,310,270,210,210,220,140],
+    '线上销售':[20,40,60,70,70,90,90,100,70,60,60,30]
+  };
+  const hArr=hourlyProfiles[curStore]||hourlyProfiles.all;
+  const maxH=Math.max(...hArr,1);
+  $('hourlyBars').innerHTML='';
+  hArr.forEach((val,idx)=>{
+    const hr=10+idx;
+    const n=Math.max(1,Math.round(val/46));
+    const col=document.createElement('div');col.className='col';
+    col.innerHTML=`<div class="col-bar" style="height:${Math.max(8,Math.round(val/maxH*120))}px;background:linear-gradient(180deg,#14c9c9,#00b42a)"></div><span style="font-size:10px;color:var(--sub);margin-top:3px">${hr}</span>`;
+    const show=()=>{document.querySelectorAll('#hourlyBars .col.active').forEach(x=>x.classList.remove('active'));col.classList.add('active');$('hourlyTip').textContent=`${hr}:00–${hr+1}:00（${curStore==='all'?'三店+线上':curStore}）：营业额 ${fmt(val)} · ${n} 单 · 估算毛利 ${fmt(Math.round(val*0.68))}`;};
+    col.onmouseenter=show;col.onclick=show;
+    $('hourlyBars').appendChild(col);
+  });
 
   const trend = [
     {d:'11-28',r:6600,g:4500},{d:'11-29',r:8100,g:5500},{d:'11-30',r:8700,g:5900},
