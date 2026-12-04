@@ -163,7 +163,7 @@
   <div class="view" id="view-products" hidden>
     <section class="panel">
       <div class="sec-head">
-        <h2>全部商品明细（售价、原料成本、毛利率、月销量）</h2>
+        <h2 id="menuTitle">全部商品明细（售价、原料成本、毛利率、月销量）</h2>
         <input id="menuSearch" class="search" type="search" placeholder="搜商品名称或分类…" />
       </div>
       <div class="table-wrap">
@@ -325,19 +325,24 @@ const GOALS = [
 ];
 
 const MENU = [
-  {nm:'红茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.5,sold:630,tag:'热销第1 · 回头客第1'},
-  {nm:'椒盐黎檬子',cat:'手作咖啡',price:28,cost:7.2,sold:202,tag:'热销第2 · 回头客第2'},
-  {nm:'金莎巧克力松饼（义龙限定）',cat:'招牌甜点',price:48,cost:15.5,sold:163,tag:'热销第3 · 26人复购'},
-  {nm:'橙意',cat:'人气饮品',price:42,cost:11.0,sold:132,tag:'回头客第5'},
-  {nm:'雪恋熔岩蜜糖砖',cat:'招牌甜点',price:46,cost:14.2,sold:126,tag:'回头客第4'},
-  {nm:'经典焦糖冰淇淋松饼',cat:'招牌甜点',price:46,cost:14.8,sold:110,tag:'16人复购'},
-  {nm:'绿茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.8,sold:105,tag:'回头客第3'},
-  {nm:'正餐-日式照烧鸡扒饭',cat:'单点正餐',price:48,cost:18.5,sold:97,tag:'上邦店午市主力'},
-  {nm:'正餐-咕噜卤肉饭',cat:'单点正餐',price:56,cost:20.0,sold:88,tag:'17人复购'},
-  {nm:'四季经典Muaji松饼',cat:'招牌甜点',price:68,cost:21.5,sold:81,tag:'15人复购'},
-  {nm:'炙烤彩椒肉眼牛肉披萨*',cat:'秋季新品',price:68,cost:26.0,sold:7,tag:'秋季新品'},
-  {nm:'炙烤彩椒肉眼牛肉恰汉堡*',cat:'秋季新品',price:68,cost:25.0,sold:8,tag:'秋季新品'},
-  {nm:'玫瑰醋 / 挂耳咖啡礼盒',cat:'线上好物',price:168,cost:54.0,sold:94,tag:'VIP 节庆高复购'},
+  {nm:'红茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.5,stores:{'上邦店':340,'义龙店':250,'自在空间':40},tag:'热销第1 · 回头客第1'},
+  {nm:'椒盐黎檬子',cat:'手作咖啡',price:28,cost:7.2,stores:{'上邦店':138,'义龙店':52,'自在空间':12},tag:'热销第2 · 回头客第2'},
+  {nm:'金莎巧克力松饼（义龙限定）',cat:'招牌甜点',price:48,cost:15.5,stores:{'义龙店':163},tag:'义龙限定 · 26人复购'},
+  {nm:'橙意',cat:'人气饮品',price:42,cost:11.0,stores:{'上邦店':74,'义龙店':48,'自在空间':10},tag:'回头客第5'},
+  {nm:'雪恋熔岩蜜糖砖',cat:'招牌甜点',price:46,cost:14.2,stores:{'义龙店':88,'自在空间':38},tag:'回头客第4'},
+  {nm:'经典焦糖冰淇淋松饼',cat:'招牌甜点',price:46,cost:14.8,stores:{'义龙店':72,'上邦店':38},tag:'16人复购'},
+  {nm:'绿茶玛琪亚朵',cat:'人气饮品',price:38,cost:8.8,stores:{'上邦店':58,'义龙店':47},tag:'回头客第3'},
+  {nm:'正餐-日式照烧鸡扒饭',cat:'单点正餐',price:48,cost:18.5,stores:{'上邦店':85,'义龙店':12},tag:'上邦店午市主力'},
+  {nm:'正餐-咕噜卤肉饭',cat:'单点正餐',price:56,cost:20.0,stores:{'上邦店':76,'义龙店':12},tag:'17人复购'},
+  {nm:'四季经典Muaji松饼',cat:'招牌甜点',price:68,cost:21.5,stores:{'义龙店':54,'上邦店':27},tag:'15人复购'},
+  {nm:'炙烤彩椒肉眼牛肉披萨*',cat:'秋季新品',price:68,cost:26.0,stores:{'上邦店':5,'义龙店':2},tag:'秋季新品'},
+  {nm:'炙烤彩椒肉眼牛肉恰汉堡*',cat:'秋季新品',price:68,cost:25.0,stores:{'上邦店':8},tag:'上邦店新品'},
+  {nm:'玫瑰醋（核心线上品）',cat:'线上好物 · 果醋',price:128,cost:38.0,stores:{'线上销售':68,'自在空间':18},tag:'线上核心 · 占线上50%'},
+  {nm:'挂耳咖啡礼盒（10包装）',cat:'线上好物 · 咖啡',price:98,cost:32.0,stores:{'线上销售':54,'上邦店':16,'自在空间':14},tag:'商务/伴手礼常购'},
+  {nm:'香草茶包礼盒（马鞭草/玫瑰/薄荷）',cat:'线上好物 · 茶包',price:88,cost:26.0,stores:{'线上销售':42,'自在空间':15},tag:'彩田联名高价值款'},
+  {nm:'手工凤梨酥伴手礼盒',cat:'线上好物 · 礼盒',price:118,cost:42.0,stores:{'线上销售':31,'自在空间':9},tag:'节日伴手礼'},
+  {nm:'风味酱料（黑糖酱 / 辣椒酱）',cat:'线上好物 · 附加',price:48,cost:15.0,stores:{'线上销售':29},tag:'凑单加购款'},
+  {nm:'苹果醋 / 桑葚醋（筹备中）',cat:'线上新品 · 待上架',price:128,cost:39.0,stores:{'线上销售':0},tag:'Q1 待上架新品'},
 ];
 
 const CUSTOMERS = [
@@ -523,7 +528,15 @@ function render(){
   }
 
   const mq=$('menuSearch').value.trim().toLowerCase();
-  $('menuBody').innerHTML=MENU.filter(x=>!mq||(x.nm+x.cat+x.tag).toLowerCase().includes(mq)).map(x=>{
+  $('menuTitle').textContent=`${curStore==='all'?'全部门店与线上':curStore} · 商品明细（售价、原料成本、毛利率、月销量）`;
+  const visMenu=MENU.filter(x=>{
+    if(curStore!=='all' && !(curStore in x.stores))return false;
+    return !mq||(x.nm+x.cat+x.tag).toLowerCase().includes(mq);
+  }).map(x=>{
+    const sold=curStore==='all'?Object.values(x.stores).reduce((a,b)=>a+b,0):(x.stores[curStore]||0);
+    return {...x,sold};
+  }).sort((a,b)=>b.sold-a.sold);
+  $('menuBody').innerHTML=visMenu.map(x=>{
     const m=((x.price-x.cost)/x.price*100).toFixed(1);
     return `<tr><td class="col-main"><div><b>${x.nm}</b></div><div class="sub" style="font-size:11px;margin-top:2px">${x.tag}</div></td><td><span class="tag">${x.cat}</span></td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.cost)}</td><td class="num"><span class="tag ok">${m}%</span></td><td class="num"><b>${x.sold}</b></td><td class="num"><b>${fmt(x.price*x.sold)}</b></td></tr>`;
   }).join('');
