@@ -6,9 +6,9 @@
 <title>A to Z Cafe｜三店经营看板（原型）</title>
 <style>
   :root{
-    --bg:#faf6f0;--paper:#ffffff;--ink:#2c1e12;--sub:#786452;--line:#eadfce;
-    --brand:#7c5329;--brand2:#a6723b;--soft:#f4ebe0;
-    --green:#1f6f43;--greenBg:#e8f5ec;--red:#b42318;--redBg:#fef0ef;--warn:#a3570a;--warnBg:#fff4e5;--blue:#1b5e96;--blueBg:#e9f2fb;
+    --bg:#f4f6f9;--paper:#ffffff;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;
+    --brand:#3370ff;--brand2:#14c9c9;--soft:#eff4ff;
+    --green:#00b42a;--greenBg:#e8ffea;--red:#f53f3f;--redBg:#ffece8;--warn:#ff7d00;--warnBg:#fff7e8;--blue:#3370ff;--blueBg:#e8f3ff;--purple:#722ed1;--purpleBg:#f5e8ff;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
@@ -22,44 +22,45 @@
   .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pill-btn,.nav-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
   .pill-btn.active,.nav-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .nav-btn.ins{border-color:#d8b589;background:#fffaf2;color:#7c5329}
-  .nav-btn.ins.active{background:linear-gradient(135deg,#7c5329,#a6723b);color:#fff;border-color:transparent}
+  .nav-btn.ins{border-color:#d3bdf0;background:#f9f4ff;color:#722ed1}
+  .nav-btn.ins.active{background:linear-gradient(135deg,#3370ff,#722ed1);color:#fff;border-color:transparent}
   .nav-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .date-inp{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;background:#fcfaf7;color:var(--ink);font-family:inherit}
+  .date-inp{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;background:#fff;color:var(--ink);font-family:inherit}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
-  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(31,35,41,.03)}
   .kpi .lbl{font-size:12px;color:var(--sub);font-weight:600}
-  .kpi .val{font-size:23px;font-weight:800;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .kpi .val{font-size:24px;font-weight:800;margin:6px 0 4px;font-variant-numeric:tabular-nums}
   .kpi .hint{font-size:11.5px;color:var(--sub);line-height:1.55}
   .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .sec-head h2{font-size:15.5px;margin:0}
-  .search{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;min-width:210px;background:#fcfaf7}
+  .search{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;min-width:210px;background:#f7f8fa}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .chart-bars{display:flex;align-items:flex-end;gap:6px;height:140px;padding:12px 4px 4px;border-bottom:1px solid var(--line)}
+  .chart-bars{display:flex;align-items:flex-end;gap:8px;height:148px;padding:14px 6px 4px;border-bottom:1px solid var(--line);background:linear-gradient(to bottom,transparent 49%,#f2f3f5 50%,transparent 51%)}
   .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
-  .col-bar{width:100%;max-width:28px;background:#cda67c;border-radius:5px 5px 0 0}
-  .col:hover .col-bar,.col.active .col-bar{background:var(--brand)}
+  .col-bar{width:100%;max-width:30px;background:linear-gradient(180deg,#5b8ff9,#3370ff);border-radius:6px 6px 0 0;transition:transform .12s,filter .12s}
+  .col:hover .col-bar,.col.active .col-bar{filter:brightness(0.88);transform:translateY(-2px)}
   .chart-tip{font-size:12.5px;color:var(--brand);margin-top:8px;font-weight:600;min-height:18px}
   .table-wrap{max-height:380px;overflow:auto}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{position:sticky;top:0;background:#fbf7f1;font-size:11px;color:var(--sub);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-  td{padding:8px 6px;border-bottom:1px solid #f2eae0;vertical-align:middle}
+  th{position:sticky;top:0;background:#f7f8fa;font-size:11px;color:var(--sub);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:8px 6px;border-bottom:1px solid #f2f3f5;vertical-align:middle}
   .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .tag{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--brand);font-weight:700;white-space:nowrap}
   .tag.ok{background:var(--greenBg);color:var(--green)}
   .tag.neg{background:var(--redBg);color:var(--red)}
   .tag.warn{background:var(--warnBg);color:var(--warn)}
   .tag.info{background:var(--blueBg);color:var(--blue)}
-  .tag.vip{background:#7c5329;color:#fff}
-  .tag.imp{background:#f3e2c7;color:#7c5329}
+  .tag.vip{background:#722ed1;color:#fff}
+  .tag.imp{background:#fff7e8;color:#d25f00}
   .view[hidden],.subview[hidden]{display:none}
-  .click-row{cursor:pointer}.click-row:hover{background:#fbf5ec}
+  .click-row{cursor:pointer}.click-row:hover{background:#f2f6ff}
   .click-name{color:var(--brand);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-  .bar-track{height:10px;background:#efe6da;border-radius:999px;overflow:hidden;margin:6px 0}
-  .bar-fill{height:100%;background:var(--brand);border-radius:999px}
-  .warn-strip{background:#fff8eb;border:1px solid #f0cfa0;border-left:4px solid #d97706;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13px;line-height:1.65}
-  .daily-ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
+  .bar-track{height:10px;background:#eceef2;border-radius:999px;overflow:hidden;margin:6px 0}
+  .bar-fill{height:100%;background:linear-gradient(90deg,#3370ff,#14c9c9);border-radius:999px}
+  .seg-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:8px 0 6px;background:#eceef2}
+  .warn-strip{background:#fff7e8;border:1px solid #ffd591;border-left:4px solid #ff7d00;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13px;line-height:1.65}
+  .daily-ins{background:#fff;border:1px solid var(--line);border-left:4px solid #00b42a;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
   .insight-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 4px 16px rgba(70,45,20,.05)}
   .insight-eyebrow{font-size:11px;font-weight:800;color:var(--brand2);letter-spacing:.6px;margin-bottom:4px}
   .insight-title{font-size:17px;font-weight:800;margin:0 0 10px;line-height:1.35}
@@ -356,17 +357,17 @@
 
 <script>
 const STORES = {
-  '上邦店': {rev:384000, gp:96000, profitShare:57, orders:6420, guests:1240, firstPct:38, firstRevPct:24, vipRevPct:44, regRevPct:32, over10Pct:16, wecomNew:32, wecom7d:9, wecomNote:'伴手礼偏好占 35% · 午市客流稳', note:'年目标 420W / 利润 110W'},
-  '义龙店': {rev:154000, gp:48000, profitShare:28, orders:2580, guests:620, firstPct:27, firstRevPct:15, vipRevPct:54, regRevPct:31, over10Pct:22, wecomNew:21, wecom7d:6, wecomNote:'下午茶/松饼回头客占 62%', note:'年目标 180W / 利润 50W'},
-  '自在空间': {rev:36000, gp:16000, profitShare:9, orders:540, guests:190, firstPct:31, firstRevPct:18, vipRevPct:55, regRevPct:27, over10Pct:18, wecomNew:15, wecom7d:4, wecomNote:'沙龙活动报名转化 48%', note:'活动 · 研发 · 阅读空间'},
-  '线上销售': {rev:16500, gp:8200, profitShare:6, orders:128, guests:95, firstPct:18, firstRevPct:10, vipRevPct:62, regRevPct:28, over10Pct:25, wecomNew:18, wecom7d:5, wecomNote:'玫瑰醋礼盒咨询最多', note:'年目标 20W / 利润 10W'},
+  '上邦店': {color:'#3370ff', rev:384000, gp:96000, profitShare:57, orders:6420, guests:1240, firstPct:38, firstRevPct:24, vipRevPct:44, regRevPct:32, over10Pct:16, wecomNew:32, wecom7d:9, wecomNote:'伴手礼偏好占 35% · 午市客流稳', note:'年目标 420W / 利润 110W'},
+  '义龙店': {color:'#00b42a', rev:154000, gp:48000, profitShare:28, orders:2580, guests:620, firstPct:27, firstRevPct:15, vipRevPct:54, regRevPct:31, over10Pct:22, wecomNew:21, wecom7d:6, wecomNote:'下午茶/松饼回头客占 62%', note:'年目标 180W / 利润 50W'},
+  '自在空间': {color:'#ff7d00', rev:36000, gp:16000, profitShare:9, orders:540, guests:190, firstPct:31, firstRevPct:18, vipRevPct:55, regRevPct:27, over10Pct:18, wecomNew:15, wecom7d:4, wecomNote:'沙龙活动报名转化 48%', note:'活动 · 研发 · 阅读空间'},
+  '线上销售': {color:'#722ed1', rev:16500, gp:8200, profitShare:6, orders:128, guests:95, firstPct:18, firstRevPct:10, vipRevPct:62, regRevPct:28, over10Pct:25, wecomNew:18, wecom7d:5, wecomNote:'玫瑰醋礼盒咨询最多', note:'年目标 20W / 利润 10W'},
 };
 
 const GOALS = [
-  {store:'上邦店', title:'上邦店', sub:'年营业额 420W · 利润 110W', actual:'¥38.4W', target:'月均目标 ¥35.0W（Q1: 40W/月）', pct:96},
-  {store:'义龙店', title:'义龙店', sub:'年营业额 180W · 利润 50W', actual:'¥15.4W', target:'月均目标 ¥15.0W（Q1: 16W/月）', pct:96},
-  {store:'自在空间', title:'自在空间', sub:'活动 · 研发 · 阅读空间', actual:'¥3.6W', target:'月度参考 ¥3.8W', pct:95},
-  {store:'线上销售', title:'线上销售', sub:'年营业额 20W · 利润 10W', actual:'¥1.65W', target:'Q1 月均目标 ¥2.0W', pct:83},
+  {store:'上邦店', color:'#3370ff', title:'上邦店', sub:'年营业额 420W · 利润 110W', actual:'¥38.4W', target:'月均目标 ¥35.0W（Q1: 40W/月）', pct:96},
+  {store:'义龙店', color:'#00b42a', title:'义龙店', sub:'年营业额 180W · 利润 50W', actual:'¥15.4W', target:'月均目标 ¥15.0W（Q1: 16W/月）', pct:96},
+  {store:'自在空间', color:'#ff7d00', title:'自在空间', sub:'活动 · 研发 · 阅读空间', actual:'¥3.6W', target:'月度参考 ¥3.8W', pct:95},
+  {store:'线上销售', color:'#722ed1', title:'线上销售', sub:'年营业额 20W · 利润 10W', actual:'¥1.65W', target:'Q1 月均目标 ¥2.0W', pct:83},
 ];
 
 const MENU = [
@@ -493,31 +494,31 @@ function render(){
   const wecomHint = curStore==='all' ? '已填偏好：伴手礼 42% · 茶饮 38%' : STORES[curStore].wecomNote;
 
   $('kpiRow').innerHTML=`
-    <div class="kpi"><div class="lbl">${curStore==='all'?'三店+线上合计营业额':curStore+'营业额'}（${daysSpan}天）</div><div class="val">${fmt(sum.rev)}</div><div class="hint">总单量 ${sum.orders} 单 · 扣原料毛利 <b style="color:var(--green)">${fmt(sum.gp)}</b></div></div>
-    <div class="kpi"><div class="lbl">客群营收贡献拆解</div><div class="val" style="color:var(--brand)">VIP ${vipRevPct}%</div><div class="hint">• VIP 客人贡献：<b>${vipRevPct}%</b>（${fmt(sum.rev*vipRevPct/100)}）<br>• 非 VIP 老客：<b>${regRevPct}%</b><br>• 第一次来新客：<b>${firstRevPct}%</b></div></div>
+    <div class="kpi"><div class="lbl">${curStore==='all'?'三店+线上合计营业额':curStore+'营业额'}（${daysSpan}天）</div><div class="val" style="color:var(--blue)">${fmt(sum.rev)}</div><div class="hint">总单量 ${sum.orders} 单 · 扣原料毛利 <b style="color:var(--green)">${fmt(sum.gp)}</b></div></div>
+    <div class="kpi"><div class="lbl">客群营收贡献拆解</div><div class="val" style="color:var(--purple)">VIP ${vipRevPct}%</div><div class="seg-bar"><span style="width:${vipRevPct}%;background:#3370ff"></span><span style="width:${regRevPct}%;background:#14c9c9"></span><span style="width:${firstRevPct}%;background:#f7ba1e"></span></div><div class="hint">• <span style="color:#3370ff">■</span> VIP 贡献：<b>${vipRevPct}%</b>（${fmt(sum.rev*vipRevPct/100)}）<br>• <span style="color:#14c9c9">■</span> 非 VIP 老客：<b>${regRevPct}%</b><br>• <span style="color:#d25f00">■</span> 第一次来新客：<b>${firstRevPct}%</b></div></div>
     <div class="kpi"><div class="lbl">活跃顾客数</div><div class="val">${sum.guests} 人</div><div class="hint">• 第一次来：<b>${firstPct}%</b><br>• 老客贡献营收：<b>${vipRevPct+regRevPct}%</b><br>• 来过 10 次以上：<b>${over10Pct}%</b>（约 ${over10Cnt} 人）</div></div>
     <div class="kpi"><div class="lbl">企微（私域）最新顾客动态</div><div class="val" style="color:var(--green)">+${wecomNew} 人</div><div class="hint">• 最近 7 天新增：<b>+${wecom7d} 人</b><br>• ${wecomHint}</div></div>
   `;
 
   const visGoals = curStore==='all' ? GOALS : GOALS.filter(g=>g.store===curStore);
   $('goalCards').innerHTML = visGoals.map(g=>`
-    <div style="background:#faf6f0;border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+    <div style="background:#f7f8fa;border:1px solid var(--line);border-top:3px solid ${g.color};border-radius:12px;padding:12px 14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
         <b style="font-size:14px">${g.title}</b>
-        <span class="tag">${g.pct}%</span>
+        <span class="tag" style="background:${g.color}18;color:${g.color}">${g.pct}%</span>
       </div>
       <div class="sub" style="font-size:11.5px">${g.sub}</div>
       <div style="font-size:13px;margin:6px 0 2px"><b>${g.actual}</b> <span class="sub">/ ${g.target}</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${g.pct}%"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${g.pct}%;background:${g.color}"></div></div>
     </div>
   `).join('');
 
   $('storeCards').hidden = curStore!=='all';
   $('storeCards').innerHTML = curStore!=='all' ? '' : Object.entries(STORES).map(([k,v])=>`
-    <div class="panel" style="margin:0">
-      <div class="sec-head" style="margin-bottom:6px"><b>${k}</b><span class="tag vip">利润占比 ${v.profitShare}%</span></div>
+    <div class="panel" style="margin:0;border-top:3px solid ${v.color}">
+      <div class="sec-head" style="margin-bottom:6px"><b>${k}</b><span class="tag" style="background:${v.color};color:#fff">利润占比 ${v.profitShare}%</span></div>
       <div style="font-size:19px;font-weight:800">${fmt(v.rev*ratio)} <span class="sub">（毛利 ${fmt(v.gp*ratio)}）</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${v.profitShare}%"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${v.profitShare}%;background:${v.color}"></div></div>
       <div class="sub">企微新增 <b>+${v.wecomNew}人</b> · ${v.note}</div>
     </div>
   `).join('');
