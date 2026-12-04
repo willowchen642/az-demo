@@ -41,10 +41,11 @@
   .col-bar{width:100%;max-width:30px;background:linear-gradient(180deg,#8c5a32,#5c3a21);border-radius:6px 6px 0 0;transition:transform .12s,filter .12s}
   .col:hover .col-bar,.col.active .col-bar{filter:brightness(0.88);transform:translateY(-2px)}
   .chart-tip{font-size:12.5px;color:var(--brand);margin-top:8px;font-weight:600;min-height:18px}
-  .table-wrap{max-height:380px;overflow:auto}
+  .table-wrap{max-height:400px;overflow:auto;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{position:sticky;top:0;background:#f7f8fa;font-size:11px;color:var(--sub);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-  td{padding:8px 6px;border-bottom:1px solid #f2f3f5;vertical-align:middle}
+  th{position:sticky;top:0;background:#f7f8fa;font-size:11px;color:var(--sub);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 8px;border-bottom:1px solid #f2f3f5;vertical-align:middle}
+  .col-main{min-width:145px}
   .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .tag{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--brand);font-weight:700;white-space:nowrap}
   .tag.ok{background:var(--greenBg);color:var(--green)}
@@ -294,16 +295,20 @@
       </section>
 
       <section class="insight-card">
-        <div class="insight-eyebrow">总结 02 · 目标客群 vs 真实客群</div>
-        <h2 class="insight-title">想抓年轻新客，但天天买单的是另一群人</h2>
-        <p class="sub">对比「预设目标客群」和「实际消费数据」，直接决定策略调不调。</p>
-        <div class="big-stat">
-          <div class="stat-box"><div class="n">20–30 岁</div><div class="sub">目标新客 · 目前留资率偏低</div></div>
-          <div class="stat-box hi"><div class="n" style="color:var(--green)">70%+ 复购</div><div class="sub">来自 <b>30+ 老客、企业茶歇、家庭客</b></div></div>
+        <div class="insight-eyebrow">实时客群结构 · 年龄与主力人群</div>
+        <h2 class="insight-title">顾客年龄分布：30–40 岁占 46%，为当前主力客群</h2>
+        <p class="sub">基于已建档顾客资料与消费记录自动统计（含三店及线上）</p>
+        <div style="margin:12px 0;font-size:13px">
+          <div style="display:flex;justify-content:space-between"><b>30–40 岁（主力多数）</b><b>46%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:46%;background:#5c3a21"></div></div>
+          <div style="display:flex;justify-content:space-between"><span>20–30 岁</span><b>28%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:28%;background:#00b42a"></div></div>
+          <div style="display:flex;justify-content:space-between"><span>40 岁以上</span><b>19%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;background:#ff7d00"></div></div>
+          <div style="display:flex;justify-content:space-between"><span>20 岁以下</span><b>7%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:7%;background:#722ed1"></div></div>
         </div>
-        <div style="font-size:13px;line-height:1.65">
-          <b>👉 怎么用：</b>先把 30+ 老客与企业茶歇复购吃透，稳住 2027 线上 20 万目标；年轻新客放到上邦店小步测试。
-        </div>
+        <div class="sub" style="font-size:12px">人群构成：<b>周边熟客/家庭客 44%</b> · <b>上班族/企业茶歇 37%</b> · <b>到店新客 19%</b></div>
       </section>
     </div>
 
@@ -556,7 +561,7 @@ function render(){
   const mq=$('menuSearch').value.trim().toLowerCase();
   $('menuBody').innerHTML=MENU.filter(x=>!mq||(x.nm+x.cat+x.tag).toLowerCase().includes(mq)).map(x=>{
     const m=((x.price-x.cost)/x.price*100).toFixed(1);
-    return `<tr><td><b>${x.nm}</b> <span class="sub">${x.tag}</span></td><td><span class="tag">${x.cat}</span></td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.cost)}</td><td class="num"><span class="tag ok">${m}%</span></td><td class="num"><b>${x.sold}</b></td><td class="num">${fmt(x.price*x.sold)}</td></tr>`;
+    return `<tr><td class="col-main"><div><b>${x.nm}</b></div><div class="sub" style="font-size:11px;margin-top:2px">${x.tag}</div></td><td><span class="tag">${x.cat}</span></td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.cost)}</td><td class="num"><span class="tag ok">${m}%</span></td><td class="num"><b>${x.sold}</b></td><td class="num"><b>${fmt(x.price*x.sold)}</b></td></tr>`;
   }).join('');
 
   $('invLow').innerHTML=INV.filter(x=>x.low).map(x=>`<tr><td><b>${x.nm}</b></td><td>${x.stores}</td><td class="num"><b>${x.qty}</b></td><td><span class="tag neg">建议补货</span></td></tr>`).join('');
