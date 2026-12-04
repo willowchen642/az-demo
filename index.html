@@ -279,62 +279,7 @@
       </div>
     </section>
 
-    <div class="sec-head" style="margin:6px 0 10px"><h2>🧭 阶段大总结（研发方向 · 客群判断 · 留资效果）</h2><span class="sub">每月复盘看一次即可</span></div>
-    <div class="two-col" style="margin-bottom:14px">
-      <section class="insight-card">
-        <div class="insight-eyebrow">总结 01 · 营收结构拆解</div>
-        <h2 class="insight-title">VIP 贡献 48% + 老客贡献 31%，新客仅占 21%</h2>
-        <p class="sub">看清是老客撑住基本盘，还是新客在带来增量，研发和送礼方向立刻清晰。</p>
-        <div class="big-stat">
-          <div class="stat-box hi"><div class="n" style="color:var(--green)">48% + 31%</div><div class="sub">VIP 营收 <b>48%</b> ＋ 非VIP老客 <b>31%</b></div></div>
-          <div class="stat-box"><div class="n">21%</div><div class="sub">第一次来的新客贡献营收</div></div>
-        </div>
-        <div style="font-size:13px;line-height:1.65">
-          <b>👉 怎么用：</b>过年过节送礼/拜访名单直接从 VIP 池里选；新品研发优先把「高复购茶饮和伴手礼盒」做深。
-        </div>
-      </section>
-
-      <section class="insight-card">
-        <div class="insight-eyebrow">实时客群结构 · 年龄与主力人群</div>
-        <h2 class="insight-title">顾客年龄分布：30–40 岁占 46%，为当前主力客群</h2>
-        <p class="sub">基于已建档顾客资料与消费记录自动统计（含三店及线上）</p>
-        <div style="margin:12px 0;font-size:13px">
-          <div style="display:flex;justify-content:space-between"><b>30–40 岁（主力多数）</b><b>46%</b></div>
-          <div class="bar-track"><div class="bar-fill" style="width:46%;background:#5c3a21"></div></div>
-          <div style="display:flex;justify-content:space-between"><span>20–30 岁</span><b>28%</b></div>
-          <div class="bar-track"><div class="bar-fill" style="width:28%;background:#00b42a"></div></div>
-          <div style="display:flex;justify-content:space-between"><span>40 岁以上</span><b>19%</b></div>
-          <div class="bar-track"><div class="bar-fill" style="width:19%;background:#ff7d00"></div></div>
-          <div style="display:flex;justify-content:space-between"><span>20 岁以下</span><b>7%</b></div>
-          <div class="bar-track"><div class="bar-fill" style="width:7%;background:#722ed1"></div></div>
-        </div>
-        <div class="sub" style="font-size:12px">人群构成：<b>周边熟客/家庭客 44%</b> · <b>上班族/企业茶歇 37%</b> · <b>到店新客 19%</b></div>
-      </section>
-    </div>
-
-    <div class="two-col">
-      <section class="insight-card">
-        <div class="insight-eyebrow">总结 03 · 留资到底有没有提升销售？</div>
-        <h2 class="insight-title">引导填资料、加企微后，复购翻了 2.7 倍</h2>
-        <div class="big-stat">
-          <div class="stat-box hi"><div class="n" style="color:var(--green)">58% 复购</div><div class="sub">已留资/加企微 · 月均消费 <b>¥385</b></div></div>
-          <div class="stat-box"><div class="n">21% 复购</div><div class="sub">未留资普通客 · 月均消费 <b>¥124</b></div></div>
-        </div>
-        <div style="font-size:13px;line-height:1.65">
-          <b>👉 怎么用：</b>每多留住 1 位熟客，平均每月多贡献 <b>¥261</b>，收银顺手引导扫码留资非常划算。
-        </div>
-      </section>
-
-      <section class="insight-card">
-        <div class="insight-eyebrow">总结 04 · 三家店利润贡献（60% / 30% / 10%）</div>
-        <h2 class="insight-title">上邦店扛起 60% 利润，三家店定位各不相同</h2>
-        <div style="font-size:13px;line-height:1.85;margin-top:8px">
-          <div>• <b>上邦店（利润占 60% · ¥9.0万/月）</b>：核心赚钱主力，正餐+咖啡+企业团单稳，留资提升空间还很大。</div>
-          <div>• <b>义龙店（利润占 30% · ¥4.5万/月）</b>：老客下午茶据点，金莎松饼 + 红茶玛琪亚朵复购率极高。</div>
-          <div>• <b>自在空间（利润占 10% · ¥1.5万/月）</b>：体量轻但企微留资率最高（51%），最适合做 VIP 活动与礼盒体验客厅。</div>
-        </div>
-      </section>
-    </div>
+    <div class="two-col" id="insightsGrid"></div>
   </div>
 
   <!-- 客户详细档案弹窗 -->
@@ -615,6 +560,91 @@ function render(){
       <div><span class="tag info" style="margin-right:6px">${c.freq}</span><b>${c.txt}</b></div>
     </div>
   `).join('');
+
+  const insData={
+    all:{
+      ages:[['30–40 岁（主力）',46,'#5c3a21'],['20–30 岁',28,'#00b42a'],['40 岁以上',19,'#ff7d00'],['20 岁以下',7,'#722ed1']],
+      movers:[['肉眼牛肉恰汉堡*', '+45%', '较上期多卖 18 份'], ['玫瑰醋/挂耳礼盒', '+28%', '伴手礼复购上升'], ['红茶玛琪亚朵', '+12%', '稳居热销第 1'], ['橙意', '-16%', '本周降温冷饮略降']],
+      slots:[['10:00–12:00 早午',14,'#14c9c9'],['12:00–14:00 午市',31,'#00b42a'],['14:00–17:30 下午茶',41,'#5c3a21'],['17:30–21:30 晚间',14,'#ff7d00']],
+      repCnt:31, repRev:12480, noRepRate:'19%'
+    },
+    '上邦店':{
+      ages:[['30–40 岁（主力）',42,'#5c3a21'],['20–30 岁',35,'#00b42a'],['40 岁以上',16,'#ff7d00'],['20 岁以下',7,'#722ed1']],
+      movers:[['肉眼牛肉恰汉堡*', '+52%', '午市白领加购多'], ['日式照烧鸡扒饭', '+21%', '工作日午市增长'], ['椒盐黎檬子', '+14%', '冰美式替代客增多'], ['经典焦糖松饼', '-12%', '下午茶略分流']],
+      slots:[['10:00–12:00 早午',16,'#14c9c9'],['12:00–14:00 午市',38,'#00b42a'],['14:00–17:30 下午茶',34,'#5c3a21'],['17:30–21:30 晚间',12,'#ff7d00']],
+      repCnt:12, repRev:4820, noRepRate:'18%'
+    },
+    '义龙店':{
+      ages:[['30–40 岁（主力）',51,'#5c3a21'],['20–30 岁',21,'#00b42a'],['40 岁以上',22,'#ff7d00'],['20 岁以下',6,'#722ed1']],
+      movers:[['红茶玛琪亚朵', '+19%', '热饮杯量上升'], ['金莎巧克力松饼', '+16%', '义龙限定稳定增长'], ['雪恋熔岩蜜糖砖', '+9%', '周末亲子聚会多'], ['橙意', '-21%', '冷饮随气温回落']],
+      slots:[['10:00–12:00 早午',10,'#14c9c9'],['12:00–14:00 午市',20,'#00b42a'],['14:00–17:30 下午茶',54,'#5c3a21'],['17:30–21:30 晚间',16,'#ff7d00']],
+      repCnt:9, repRev:3460, noRepRate:'22%'
+    },
+    '自在空间':{
+      ages:[['30–40 岁（主力）',49,'#5c3a21'],['40 岁以上',29,'#ff7d00'],['20–30 岁',18,'#00b42a'],['20 岁以下',4,'#722ed1']],
+      movers:[['玫瑰醋/挂耳礼盒', '+36%', '沙龙活动现场带货'], ['雪恋熔岩蜜糖砖', '+15%', '下午茶搭配率高'], ['绿茶玛琪亚朵', '+8%', '热饮点单上升'], ['正餐类', '-10%', '空间以轻食为主']],
+      slots:[['10:00–12:00 早午',12,'#14c9c9'],['12:00–14:00 午市',18,'#00b42a'],['14:00–17:30 下午茶',46,'#5c3a21'],['17:30–21:30 晚间',24,'#ff7d00']],
+      slotsNote:'含晚间沙龙与预约活动',
+      repCnt:6, repRev:2340, noRepRate:'24%'
+    },
+    '线上销售':{
+      ages:[['30–40 岁（主力）',58,'#5c3a21'],['40 岁以上',24,'#ff7d00'],['20–30 岁',15,'#00b42a'],['20 岁以下',3,'#722ed1']],
+      movers:[['玫瑰醋/挂耳礼盒', '+42%', '节前伴手礼囤货'], ['四季经典Muaji松饼', '+18%', '同城闪送团单'], ['正餐-咕噜卤肉饭', '+11%', '老客复购加单'], ['椒盐黎檬子', '-8%', '外送杯量较少']],
+      slots:[['10:00–12:00 上午',24,'#14c9c9'],['12:00–14:00 午间',22,'#00b42a'],['14:00–17:30 下午',32,'#5c3a21'],['17:30–21:30 晚间',22,'#ff7d00']],
+      repCnt:8, repRev:3860, noRepRate:'15%'
+    }
+  };
+  const idat=insData[curStore]||insData.all;
+  const repCnt=Math.max(1,Math.round(idat.repCnt*ratio));
+  const repRev=Math.round(idat.repRev*ratio);
+  const repRate=Math.min(78,Math.round(repCnt/Math.max(1,wecomNew)*100));
+
+  $('insightsGrid').innerHTML=`
+    <section class="insight-card">
+      <div class="insight-eyebrow">实时客群结构 · ${curStore==='all'?'全部汇总':curStore}</div>
+      <h2 class="insight-title">顾客年龄分布（谁是主力多数）</h2>
+      <div style="margin:10px 0 4px;font-size:13px">
+        ${idat.ages.map(([lbl,p,clr])=>`
+          <div style="display:flex;justify-content:space-between"><span>${lbl}</span><b>${p}%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${clr}"></div></div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="insight-card">
+      <div class="insight-eyebrow">实时销量波动 · 对比上一周期</div>
+      <h2 class="insight-title">菜品涨跌榜（备料与主推参考）</h2>
+      <div style="margin-top:8px">
+        ${idat.movers.map(([nm,chg,why])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f2f3f5;font-size:13px">
+            <div><b>${nm}</b> <span class="sub" style="font-size:11.5px">${why}</span></div>
+            <span class="tag ${chg.startsWith('+')?'ok':'neg'}">${chg}</span>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="insight-card">
+      <div class="insight-eyebrow">实时私域追踪 · ${daysSpan}天内</div>
+      <h2 class="insight-title">企微留资后真实复购追踪</h2>
+      <div class="big-stat">
+        <div class="stat-box hi"><div class="n" style="color:var(--green)">${repCnt} / ${wecomNew} 人</div><div class="sub">新增留资中已发生复购（<b>${repRate}%</b>）</div></div>
+        <div class="stat-box"><div class="n" style="color:var(--brand)">${fmt(repRev)}</div><div class="sub">这批留资客带来的复购金额</div></div>
+      </div>
+      <div class="sub" style="font-size:12px">同期未留资普通客复购率：<b>${idat.noRepRate}</b>（随门店和日期实时对比）</div>
+    </section>
+
+    <section class="insight-card">
+      <div class="insight-eyebrow">实时时段分布 · ${curStore==='all'?'全部汇总':curStore}</div>
+      <h2 class="insight-title">全天各时段营业额占比</h2>
+      <div style="margin:10px 0 4px;font-size:13px">
+        ${idat.slots.map(([lbl,p,clr])=>`
+          <div style="display:flex;justify-content:space-between"><span>${lbl}</span><b>${p}%</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${clr}"></div></div>
+        `).join('')}
+      </div>
+    </section>
+  `;
 }
 
 function cycleTask(idx){
